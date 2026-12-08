@@ -321,6 +321,7 @@ nav.scrolled {
 
 .hero-content { position: relative; z-index: 2; max-width: 680px; }
 
+h1.hero-eyebrow { font-family: inherit; line-height: inherit; }
 .hero-eyebrow {
   font-size: 10px; font-weight: 500; letter-spacing: 0.28em;
   text-transform: uppercase; color: var(--gold);
@@ -331,14 +332,14 @@ nav.scrolled {
   content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
 }
 
-.hero h1 {
+.hero .hero-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(3rem, 6vw, 5.5rem);
   font-weight: 300; line-height: 1.05;
   color: var(--cream); letter-spacing: 0.02em;
   margin-bottom: 1rem;
 }
-.hero h1 em {
+.hero .hero-title em {
   font-style: italic; color: var(--gold);
 }
 
@@ -865,11 +866,11 @@ footer {
   <div class="hero-rule" aria-hidden="true"></div>
 
   <div class="hero-content">
-    <div class="hero-eyebrow">Knoxville, Tennessee · Est. 1986</div>
-    <h1>
+    <h1 class="hero-eyebrow">Granite &amp; Quartz Countertops · Knoxville, TN · Est. 1986</h1>
+    <p class="hero-title">
       Nature's product.<br>
       <em>Precision</em> crafted.
-    </h1>
+    </p>
     <p class="hero-sub">
       Custom granite, quartz, quartzite, and marble countertops for kitchens, bathrooms, and commercial projects across Knoxville and East Tennessee. Templated, cut on our 5-axis CNC saw, and installed by our own crew, in as little as 5 days once we template and have your material.
     </p>
@@ -1012,14 +1013,14 @@ footer {
     <div class="app-item reveal">
       <div class="app-num">1</div>
       <div class="app-content">
-        <div class="app-name">Kitchen Countertops</div>
+        <div class="app-name"><a href="kitchen-countertops-knoxville.html">Kitchen Countertops</a></div>
         <p class="app-desc">Our most requested application. Custom countertops, islands, and bar tops fabricated to exact dimension with your choice of edge profile.</p>
       </div>
     </div>
     <div class="app-item reveal reveal-delay-1">
       <div class="app-num">2</div>
       <div class="app-content">
-        <div class="app-name">Bathroom Vanities</div>
+        <div class="app-name"><a href="bathroom-vanity-tops-knoxville.html">Bathroom Vanities</a></div>
         <p class="app-desc">Vessel surrounds, tub decks, shower walls, and custom vanity tops, natural stone elevates every bath surface it touches.</p>
       </div>
     </div>
@@ -1033,7 +1034,7 @@ footer {
     <div class="app-item reveal reveal-delay-1">
       <div class="app-num">4</div>
       <div class="app-content">
-        <div class="app-name">Commercial Surfaces</div>
+        <div class="app-name"><a href="commercial-countertops-knoxville.html">Commercial Surfaces</a></div>
         <p class="app-desc">Restaurant bar tops, hotel reception counters, elevator faces, restroom vanities, and wall cladding, high-volume fabrication for the Southeast.</p>
       </div>
     </div>
@@ -1286,7 +1287,7 @@ footer {
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="footer-social">
-    <a href="https://www.facebook.com/Stonecraftknoxville" target="_blank" rel="noopener">Facebook</a>
+    <a href="about.html">About</a><a href="kitchen-countertops-knoxville.html">Kitchens</a><a href="bathroom-vanity-tops-knoxville.html">Bathrooms</a><a href="commercial-countertops-knoxville.html">Commercial</a><a href="guides.html">Guides</a><a href="https://www.facebook.com/Stonecraftknoxville" target="_blank" rel="noopener">Facebook</a>
     <a href="https://www.instagram.com/stonecraftknoxville" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="footer-copy">© 2026 Stonecraft LLC · All Rights Reserved</div>

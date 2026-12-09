@@ -835,6 +835,9 @@ footer {
   .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-line { animation: none; opacity: 0.6; }
 }
+
+.nav-logo-img { height:44px; width:auto; display:block; }
+@media (max-width:800px){ .nav-logo-img { height:32px; } }
 </style>
 </head>
 <body>
@@ -842,13 +845,7 @@ footer {
 <!-- ── NAV ──────────────────────────────────────────── -->
 <nav id="nav">
   <div class="nav-logo">
-    <div class="nav-monogram">
-      <svg viewBox="0 0 40 40" fill="none">
-        <text x="0" y="36" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#F5F0E8" opacity="0.9">S</text>
-        <text x="14" y="36" font-family="Georgia,serif" font-size="38" font-weight="700" fill="none" stroke="#C4955A" stroke-width="1.2">C</text>
-      </svg>
-    </div>
-    <span class="nav-wordmark">Stonecraft</span>
+    <img src="/images/stonecraft-logo-light.svg" alt="Stonecraft – Custom Stone Fabrication, Est. 1986" class="nav-logo-img" width="301" height="44">
   </div>
   <ul class="nav-links">
     <li><a href="#materials">Materials</a></li>

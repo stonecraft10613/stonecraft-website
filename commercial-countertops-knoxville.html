@@ -117,14 +117,16 @@ main ol { margin: 0.5rem 0 0 1.25rem; }
 main li + li { margin-top: 0.3rem; }
 main ul + p, main ol + p { margin-top: 0.9rem; }
 main p + .hero-img, main ul + .hero-img, main ol + .hero-img { margin-top: 2rem; }
+
+.nav-logo-img { height:44px; width:auto; display:block; }
+@media (max-width:800px){ .nav-logo-img { height:32px; } }
 </style>
 </head>
 <body>
 
 <nav>
   <a href="/" class="nav-logo" aria-label="Stonecraft home">
-    <svg viewBox="0 0 40 40" fill="none"><text x="0" y="36" font-family="Georgia,serif" font-size="38" font-weight="700" fill="#F5F0E8" opacity="0.9">S</text><text x="14" y="36" font-family="Georgia,serif" font-size="38" font-weight="700" fill="none" stroke="#C4955A" stroke-width="1.2">C</text></svg>
-    <span class="nav-wordmark">Stonecraft</span>
+    <img src="/images/stonecraft-logo-light.svg" alt="Stonecraft – Custom Stone Fabrication, Est. 1986" class="nav-logo-img" width="301" height="44">
   </a>
   <ul class="nav-links">
     <li><a href="/#materials">Materials</a></li>

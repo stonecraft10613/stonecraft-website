@@ -825,7 +825,9 @@ footer {
 .faq-item summary::after { content: '+'; float: right; color: var(--gold); }
 .faq-item[open] summary::after { content: '\2212'; }
 .faq-item p { margin-top: 0.75rem; font-size: 15px; line-height: 1.8; color: var(--slate); }
-.footer-social { display: flex; gap: 1.25rem; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+html, body { overflow-x: clip; }
+@media (max-width: 600px) { footer { padding: 2.5rem 1.5rem; } .footer-links { flex-wrap: wrap; } }
 .footer-social a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 @media (max-width: 900px) {
   .projects, .faq, .service-area { padding: 4rem 1.5rem; }
@@ -1007,6 +1009,7 @@ footer {
       <p class="step-desc">Our installation team handles delivery and setting with guaranteed workmanship. We don't leave until it's right.</p>
     </div>
   </div>
+  <div style="text-align:center"><a href="process.html" class="map-link">See Our Full 7-Step Process →</a></div>
 </section>
 
 <!-- ── APPLICATIONS ───────────────────────────────────── -->
@@ -1120,7 +1123,7 @@ footer {
     </div>
     <div class="why-item reveal reveal-delay-3">
       <div class="why-item-title">Trade Account Ready</div>
-      <p class="why-item-desc">Architects, GCs, interior designers, and kitchen &amp; bath dealers, we have dedicated account service for trade professionals across East Tennessee.</p>
+      <p class="why-item-desc">Architects, GCs, interior designers, and kitchen &amp; bath dealers, we have dedicated account service for trade professionals across East Tennessee. See how we work with <a href="countertops-for-builders.html" style="color:var(--gold)">builders</a>, <a href="countertops-for-designers.html" style="color:var(--gold)">designers</a>, <a href="countertops-for-remodelers.html" style="color:var(--gold)">remodelers</a>, and <a href="countertops-for-real-estate.html" style="color:var(--gold)">real estate pros</a>.</p>
     </div>
   </div>
 </section>
@@ -1144,12 +1147,19 @@ footer {
 <section class="service-area reveal">
   <div class="section-tag">Service Area</div>
   <h2>Countertops for Knoxville &amp; East Tennessee</h2>
-  <p>We template, fabricate, and install countertops for homeowners, builders, and designers in Knoxville, Farragut, Oak Ridge, Maryville, Alcoa, Lenoir City, Louisville, Powell, and Loudon.</p>
+  <p>We template, fabricate, and install countertops for homeowners, builders, and designers across Knox, Blount, Loudon, Sevier, Anderson, Roane, Jefferson, Union, Grainger, and Campbell counties, including Knoxville, Farragut, Oak Ridge, Maryville, Alcoa, Lenoir City, Sevierville, Louisville, Powell, and Loudon. <a href="about.html#service-area" style="color:var(--gold);border-bottom:1px solid rgba(196,149,90,0.4)">See every town we serve</a>.</p>
   <ul class="area-links">
     <li><a href="granite-countertops-knoxville.html">Granite Countertops</a></li>
     <li><a href="quartz-countertops-knoxville.html">Quartz Countertops</a></li>
     <li><a href="quartzite-countertops-knoxville.html">Quartzite Countertops</a></li>
     <li><a href="marble-countertops-knoxville.html">Marble Countertops</a></li>
+  </ul>
+  <ul class="area-links" style="margin-top:1rem">
+    <li><a href="countertops-for-builders.html">Home Builders</a></li>
+    <li><a href="countertops-for-designers.html">Designers</a></li>
+    <li><a href="countertops-for-remodelers.html">Remodelers</a></li>
+    <li><a href="countertops-for-real-estate.html">Real Estate</a></li>
+    <li><a href="commercial-countertops-knoxville.html">Commercial</a></li>
   </ul>
 </section>
 
@@ -1232,6 +1242,8 @@ footer {
     <a href="https://maps.google.com/?q=10613+Lexington+Drive+Knoxville+TN" class="map-link" target="_blank" rel="noopener">
       Get Directions →
     </a>
+    <br><a href="https://www.houzz.com/professionals/countertop/stonecraft-inc-pfvwus-pf~311148378" class="map-link" target="_blank" rel="noopener" style="margin-top:1rem">Past Jobs &amp; Reviews on Houzz →</a>
+    <br><a href="https://g.page/r/CVRhm6SwFFxQEAI/review" class="map-link" target="_blank" rel="noopener" style="margin-top:1rem">Review Us on Google →</a>
   </div>
 
   <div class="contact-right reveal reveal-delay-1">
@@ -1287,14 +1299,14 @@ footer {
   </div>
   <ul class="footer-links">
     <li><a href="#materials">Materials</a></li>
-    <li><a href="#process">Process</a></li>
+    <li><a href="process.html">Process</a></li>
     <li><a href="#applications">Applications</a></li>
     <li><a href="gallery.html">Projects</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="footer-social">
-    <a href="about.html">About</a><a href="kitchen-countertops-knoxville.html">Kitchens</a><a href="bathroom-vanity-tops-knoxville.html">Bathrooms</a><a href="commercial-countertops-knoxville.html">Commercial</a><a href="guides.html">Guides</a><a href="https://www.facebook.com/Stonecraftknoxville" target="_blank" rel="noopener">Facebook</a>
+    <a href="about.html">About</a><a href="kitchen-countertops-knoxville.html">Kitchens</a><a href="bathroom-vanity-tops-knoxville.html">Bathrooms</a><a href="commercial-countertops-knoxville.html">Commercial</a><a href="guides.html">Guides</a><a href="https://www.houzz.com/professionals/countertop/stonecraft-inc-pfvwus-pf~311148378" target="_blank" rel="noopener">Houzz</a><a href="https://www.facebook.com/Stonecraftknoxville" target="_blank" rel="noopener">Facebook</a>
     <a href="https://www.instagram.com/stonecraftknoxville" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="footer-copy">© 2026 Stonecraft LLC · All Rights Reserved</div>

@@ -12,6 +12,13 @@
 </script>
 <!-- Google Ads conversion: Submit lead form -->
 <script>
+  // Enhanced Conversions: pass the lead's email/phone saved by contact-us.html
+  // (gtag hashes them before sending), then clear them from the browser.
+  try {
+    var scEc = JSON.parse(sessionStorage.getItem('sc_ec') || 'null');
+    if (scEc && (scEc.email || scEc.phone_number)) gtag('set', 'user_data', scEc);
+    sessionStorage.removeItem('sc_ec');
+  } catch (e) {}
   gtag('event', 'conversion', {'send_to': 'AW-18333030360/9ANuCOHspscdENiv76VE'});
 </script>
 <meta charset="UTF-8">

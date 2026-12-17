@@ -267,5 +267,26 @@ footer {
 
 <footer>© 2026 Stonecraft LLC · All Rights Reserved</footer>
 
+<!-- Google Ads Enhanced Conversions: keep the lead's email/phone for this
+     browser tab only, so thank-you.html can send them (hashed by gtag) with
+     the "Submit lead form" conversion. Cleared on the thank-you page. -->
+<script>
+  (function(){
+    var f = document.querySelector('form[name="consultation"]');
+    if (!f) return;
+    f.addEventListener('submit', function(){
+      try {
+        var email = (f.email.value || '').trim().toLowerCase();
+        var digits = (f.phone.value || '').replace(/\D/g, '');
+        if (digits.length === 10) digits = '1' + digits;
+        var data = {};
+        if (email) data.email = email;
+        if (digits.length === 11 && digits.charAt(0) === '1') data.phone_number = '+' + digits;
+        sessionStorage.setItem('sc_ec', JSON.stringify(data));
+      } catch (e) {}
+    });
+  })();
+</script>
+
 </body>
 </html>

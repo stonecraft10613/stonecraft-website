@@ -226,7 +226,8 @@ footer {
         </div>
         <div class="sc-field">
           <label for="sc-phone">Phone <span class="req">*</span></label>
-          <input id="sc-phone" type="tel" name="phone" placeholder="(000) 000-0000" autocomplete="tel" required>
+          <input id="sc-phone" type="tel" name="phone" placeholder="865-555-0123" inputmode="tel" autocomplete="tel"
+                 pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number with area code, like 865-555-0123" required>
         </div>
       </div>
 
@@ -272,6 +273,33 @@ footer {
 </div>
 
 <footer>© 2026 Stonecraft LLC · All Rights Reserved</footer>
+
+<!-- Format the phone number as 865-555-0123 while the visitor types, pastes or
+     autofills. A leading 1 or +1 is dropped. -->
+<script>
+  (function(){
+    var p = document.getElementById('sc-phone');
+    if (!p) return;
+    function digits(v){ return v.replace(/\D/g, '').replace(/^1/, '').slice(0, 10); }
+    function format(d){
+      return [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join('-');
+    }
+    function update(){
+      var old = p.value, next = format(digits(old));
+      if (next === old) return;
+      var caret = p.selectionStart, atEnd = caret === null || caret === old.length;
+      var before = atEnd ? 0 : digits(old.slice(0, caret)).length;
+      p.value = next;
+      if (!atEnd) {
+        caret = before + (before > 3 ? 1 : 0) + (before > 6 ? 1 : 0);
+        p.setSelectionRange(caret, caret);
+      }
+    }
+    p.addEventListener('input', update);
+    p.addEventListener('change', update);
+    update();
+  })();
+</script>
 
 <!-- Fill the hidden lead fields: project types as plain text, plus the visit
      details saved by lead-source.js. -->

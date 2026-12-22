@@ -183,6 +183,7 @@ footer {
 .nav-logo-img { height:44px; width:auto; display:block; }
 @media (max-width:800px){ .nav-logo-img { height:32px; } }
 </style>
+<script src="/lead-source.js"></script>
 </head>
 <body>
 
@@ -209,6 +210,10 @@ footer {
     <form name="consultation" method="POST" action="/thank-you.html"
           data-netlify="true" netlify-honeypot="website" class="sc-form">
       <input type="hidden" name="form-name" value="consultation">
+      <input type="hidden" name="project_type" value="Not specified">
+      <input type="hidden" name="lead_source" value="Unknown">
+      <input type="hidden" name="campaign" value="None">
+      <input type="hidden" name="landing_page" value="Unknown">
 
       <p class="sc-hp" aria-hidden="true">
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
@@ -221,7 +226,8 @@ footer {
         </div>
         <div class="sc-field">
           <label for="sc-phone">Phone <span class="req">*</span></label>
-          <input id="sc-phone" type="tel" name="phone" placeholder="(000) 000-0000" autocomplete="tel" required>
+          <input id="sc-phone" type="tel" name="phone" placeholder="865-555-0123" inputmode="tel" autocomplete="tel"
+                 pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number with area code, like 865-555-0123" required>
         </div>
       </div>
 
@@ -232,20 +238,21 @@ footer {
 
       <fieldset class="sc-field sc-chips">
         <legend>Project type</legend>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Kitchen" checked><span>Kitchen</span></label>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Vanity"><span>Vanity</span></label>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Fireplace"><span>Fireplace</span></label>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Outdoor Kitchen"><span>Outdoor Kitchen</span></label>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Repair"><span>Repair</span></label>
-        <label class="sc-chip"><input type="checkbox" name="project_type[]" value="Other"><span>Other</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Kitchen"><span>Kitchen</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Vanity"><span>Vanity</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Fireplace"><span>Fireplace</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Outdoor Kitchen"><span>Outdoor Kitchen</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Repair"><span>Repair</span></label>
+        <label class="sc-chip"><input type="checkbox" value="Other"><span>Other</span></label>
       </fieldset>
 
       <div class="sc-field">
         <label for="sc-timeline">Timeline</label>
         <div class="sc-select">
           <select id="sc-timeline" name="timeline">
+            <option value="Not specified" selected>Select a timeline</option>
             <option>As soon as possible</option>
-            <option selected>1–3 months</option>
+            <option>1–3 months</option>
             <option>3–6 months</option>
             <option>Just exploring</option>
           </select>
@@ -266,6 +273,52 @@ footer {
 </div>
 
 <footer>© 2026 Stonecraft LLC · All Rights Reserved</footer>
+
+<!-- Format the phone number as 865-555-0123 while the visitor types, pastes or
+     autofills. A leading 1 or +1 is dropped. -->
+<script>
+  (function(){
+    var p = document.getElementById('sc-phone');
+    if (!p) return;
+    function digits(v){ return v.replace(/\D/g, '').replace(/^1/, '').slice(0, 10); }
+    function format(d){
+      return [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join('-');
+    }
+    function update(){
+      var old = p.value, next = format(digits(old));
+      if (next === old) return;
+      var caret = p.selectionStart, atEnd = caret === null || caret === old.length;
+      var before = atEnd ? 0 : digits(old.slice(0, caret)).length;
+      p.value = next;
+      if (!atEnd) {
+        caret = before + (before > 3 ? 1 : 0) + (before > 6 ? 1 : 0);
+        p.setSelectionRange(caret, caret);
+      }
+    }
+    p.addEventListener('input', update);
+    p.addEventListener('change', update);
+    update();
+  })();
+</script>
+
+<!-- Fill the hidden lead fields: project types as plain text, plus the visit
+     details saved by lead-source.js. -->
+<script>
+  (function(){
+    var f = document.querySelector('form[name="consultation"]');
+    if (!f) return;
+    f.addEventListener('submit', function(){
+      var picked = [].map.call(f.querySelectorAll('.sc-chip input:checked'), function(c){ return c.value; });
+      f.elements['project_type'].value = picked.join(', ') || 'Not specified';
+      try {
+        var src = JSON.parse(sessionStorage.getItem('sc_src') || '{}');
+        ['lead_source', 'campaign', 'landing_page'].forEach(function(k){
+          if (src[k]) f.elements[k].value = src[k];
+        });
+      } catch (e) {}
+    });
+  })();
+</script>
 
 <!-- Google Ads Enhanced Conversions: keep the lead's email/phone for this
      browser tab only, so thank-you.html can send them (hashed by gtag) with

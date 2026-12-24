@@ -14,7 +14,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog | Stonecraft Countertops Knoxville</title>
 <meta name="description" content="News, project stories, and countertop tips from Stonecraft, a Knoxville, TN stone fabricator since 1986.">
-<link rel="canonical" href="https://stonecraftusa.com/blog">
+<!-- Canonical is set by script: a fixed /blog tag here would mark every Soro article (/blog?post=...) as a copy of this page. Soro sets the tag on articles. -->
+<script>
+  if (!/[?&](post|page)=/.test(location.search)) {
+    var c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://stonecraftusa.com/blog'; document.head.appendChild(c);
+  }
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stonecraft">
 <meta property="og:title" content="Blog | Stonecraft Countertops Knoxville">

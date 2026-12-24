@@ -1,0 +1,6 @@
+# Old website addresses (before the move to Netlify) -> current pages
+/contact                /contact-us   301
+/products               /gallery      301
+/products/*             /gallery      301
+/carroll-fireplace      /gallery      301
+/breakroom-cooktop-3    /gallery      301
